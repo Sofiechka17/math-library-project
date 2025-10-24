@@ -3,7 +3,7 @@
   "WorkspaceRootPath": "C:\\Users\\sofia\\source\\repos\\MathLibrary\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{1D3CB060-BA1E-4B71-BB67-6FAB87EEEFB5}|MathLibrary.csproj|C:\\Users\\sofia\\source\\repos\\MathLibrary\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{1D3CB060-BA1E-4B71-BB67-6FAB87EEEFB5}|MathLibrary.csproj|c:\\users\\sofia\\source\\repos\\mathlibrary\\class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{1D3CB060-BA1E-4B71-BB67-6FAB87EEEFB5}|MathLibrary.csproj|solutionrelative:class1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -27,7 +27,7 @@
               "RelativeDocumentMoniker": "Class1.cs",
               "ToolTip": "C:\\Users\\sofia\\source\\repos\\MathLibrary\\Class1.cs",
               "RelativeToolTip": "Class1.cs",
-              "ViewState": "AQIAAJcAAAAAAAAAAAAkwLIAAAABAAAA",
+              "ViewState": "AQIAAN4AAAAAAAAAAAAgwAEBAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-18T04:21:35.872Z",
               "EditorCaption": ""
@@ -42,8 +42,7 @@
               "RelativeToolTip": "..\\MathLibrary.Client\\Program.cs",
               "ViewState": "AQIAAFwAAAAAAAAAAAAgwHwAAAABAAAA",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-16T10:17:17.939Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-16T10:17:17.939Z"
             }
           ]
         }

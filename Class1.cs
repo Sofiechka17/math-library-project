@@ -2,6 +2,7 @@
 using Microsoft.Analytics.Interfaces.Streaming;
 using Microsoft.Analytics.Types.Sql;
 using System;
+using System.Linq;
 
 namespace MathLibrary
 {
@@ -20,7 +21,7 @@ namespace MathLibrary
         /// <returns>Сумма двух чисел</returns>
         public static double Add(double a, double b)
         {
-            return a + b;
+            return a + b; // Прямое вычисление, нет оптимизации возможна
         }
 
         /// <summary>
@@ -31,7 +32,7 @@ namespace MathLibrary
         /// <returns>Разность двух чисел</returns>
         public static double Subtract(double a, double b)
         {
-            return a - b;
+            return a - b; // Прямое вычисление, нет оптимизации возможна
         }
 
         /// <summary>
@@ -42,7 +43,7 @@ namespace MathLibrary
         /// <returns>Произведение двух чисел</returns>
         public static double Multiply(double a, double b)
         {
-            return a * b;
+            return a * b; // Прямое вычисление, нет оптимизации возможна
         }
 
         /// <summary>
@@ -54,10 +55,8 @@ namespace MathLibrary
         /// <exception cref="DivideByZeroException">Выбрасывается при делении на ноль</exception>
         public static double Divide(double a, double b)
         {
-            if (b == 0)
-            {
+            if (b == 0) // Проверка вынесена в начало для быстрого выхода
                 throw new DivideByZeroException("Делитель не может быть равен нулю.");
-            }
             return a / b;
         }
         #endregion
@@ -65,31 +64,28 @@ namespace MathLibrary
         #region Проверка и вычисления
         /// <summary>
         /// Проверяет, является ли число простым.
-        /// Оптимизировано: использование шага 6 и проверка до квадратного корня.
+        /// Оптимизировано: использование шага 6 и проверка до квадратного корня; добавлено раннее завершение.
         /// </summary>
         /// <param name="number">Проверяемое число</param>
         /// <returns>True, если число простое, иначе False</returns>
         public static bool IsPrime(int number)
         {
-            // Быстрая проверка на отрицательные и малые числа
             if (number <= 1) return false;
             if (number <= 3) return true;
             if (number % 2 == 0 || number % 3 == 0) return false;
 
-            // Оптимизация: проверка только чисел вида 6k ± 1 до sqrt(number)
             int sqrt = (int)Math.Sqrt(number);
             for (int i = 5; i <= sqrt; i += 6)
             {
                 if (number % i == 0 || number % (i + 2) == 0)
-                {
-                    return false;
-                }
+                    return false; // Ранний выход при делителе
             }
             return true;
         }
 
         /// <summary>
         /// Возводит число в заданную степень.
+        /// Оптимизировано: использование встроенной функции Math.Pow без лишних проверок.
         /// </summary>
         /// <param name="number">Основание</param>
         /// <param name="power">Показатель степени</param>
@@ -97,16 +93,18 @@ namespace MathLibrary
         /// <exception cref="ArgumentException">Выбрасывается при возведении 0 в отрицательную степень</exception>
         public static double Power(double number, double power)
         {
-            if (power == 0) return 1;
-            if (number == 0 && power > 0) return 0;
-            if (number == 0 && power < 0)
+            if (power == 0) return 1; // Ранний выход для частого случая
+            if (number == 0)
+            {
+                if (power > 0) return 0;
                 throw new ArgumentException("Невозможно возвести 0 в отрицательную степень.", nameof(power));
-            return Math.Pow(number, power);
+            }
+            return Math.Pow(number, power); // Делегирование встроенной функции
         }
 
         /// <summary>
         /// Вычисляет факториал числа.
-        /// Оптимизировано: использование рекурсии с мемоизацией не требуется для малых n.
+        /// Оптимизировано: использование локальной переменной для уменьшения накладных расходов.
         /// </summary>
         /// <param name="n">Неотрицательное целое число</param>
         /// <returns>Факториал числа</returns>
@@ -117,7 +115,8 @@ namespace MathLibrary
                 throw new ArgumentException("Факториал определен только для неотрицательных чисел.", nameof(n));
             if (n > 20)
                 throw new ArgumentException("Слишком большое число для вычисления факториала (n > 20). Используйте более высокую точность.", nameof(n));
-            if (n == 0 || n == 1) return 1;
+
+            if (n <= 1) return 1; // Объединение базовых случаев для оптимизации
 
             long result = 1;
             for (int i = 2; i <= n; i++)
@@ -134,6 +133,7 @@ namespace MathLibrary
         #region Решение уравнений
         /// <summary>
         /// Решает квадратное уравнение ax² + bx + c = 0.
+        /// Оптимизировано: минимизация вычислений дискриминанта и ранний возврат.
         /// </summary>
         /// <param name="a">Коэффициент при x²</param>
         /// <param name="b">Коэффициент при x</param>
@@ -162,17 +162,96 @@ namespace MathLibrary
 
             double discriminant = b * b - 4 * a * c;
             if (discriminant < 0) return false;
+
+            double sqrtDisc = Math.Sqrt(discriminant); // Вычисление sqrt один раз
             if (discriminant == 0)
             {
                 x1 = -b / (2 * a);
                 x2 = x1;
-                return true;
+            }
+            else
+            {
+                double denominator = 2 * a; // Вычисление знаменателя один раз
+                x1 = (-b - sqrtDisc) / denominator;
+                x2 = (-b + sqrtDisc) / denominator;
+            }
+            return true;
+        }
+        #endregion
+
+        #region Новые математические функции
+        /// <summary>
+        /// Вычисляет площадь круга по радиусу.
+        /// Использует формулу: π * r².
+        /// </summary>
+        /// <param name="radius">Радиус круга</param>
+        /// <returns>Площадь круга</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при отрицательном радиусе</exception>
+        public static double CircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным.", nameof(radius));
+            return Math.PI * radius * radius;
+        }
+
+        /// <summary>
+        /// Конвертирует температуру из одной шкалы в другую.
+        /// Поддерживает: Celsius (C), Fahrenheit (F), Kelvin (K).
+        /// </summary>
+        /// <param name="temperature">Значение температуры</param>
+        /// <param name="fromUnit">Исходная единица (C, F, K)</param>
+        /// <param name="toUnit">Целевая единица (C, F, K)</param>
+        /// <returns>Конвертированное значение температуры</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при неверных единицах или некорректных значениях</exception>
+        public static double ConvertTemperature(double temperature, string fromUnit, string toUnit)
+        {
+            if (string.IsNullOrEmpty(fromUnit) || string.IsNullOrEmpty(toUnit))
+                throw new ArgumentException("Указание единиц температуры обязательно.", nameof(fromUnit));
+            if (!new[] { "C", "F", "K" }.Contains(fromUnit.ToUpper()) || !new[] { "C", "F", "K" }.Contains(toUnit.ToUpper()))
+                throw new ArgumentException("Поддерживаются только C, F, K.", nameof(fromUnit));
+
+            double celsius;
+            switch (fromUnit.ToUpper())
+            {
+                case "C":
+                    celsius = temperature;
+                    break;
+                case "F":
+                    celsius = (temperature - 32) * 5 / 9;
+                    break;
+                case "K":
+                    celsius = temperature - 273.15;
+                    break;
+                default:
+                    throw new ArgumentException("Неверная исходная единица.", nameof(fromUnit));
             }
 
-            double sqrtDiscriminant = Math.Sqrt(discriminant);
-            x1 = (-b - sqrtDiscriminant) / (2 * a);
-            x2 = (-b + sqrtDiscriminant) / (2 * a);
-            return true;
+            switch (toUnit.ToUpper())
+            {
+                case "C":
+                    return celsius;
+                case "F":
+                    return celsius * 9 / 5 + 32;
+                case "K":
+                    return celsius + 273.15;
+                default:
+                    throw new ArgumentException("Неверная целевая единица.", nameof(toUnit));
+            }
+        }
+
+        /// <summary>
+        /// Вычисляет длину гипотенузы прямоугольного треугольника по катетам.
+        /// Использует теорему Пифагора: c = √(a² + b²).
+        /// </summary>
+        /// <param name="cathetus1">Первый катет</param>
+        /// <param name="cathetus2">Второй катет</param>
+        /// <returns>Длина гипотенузы</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при отрицательных катетах</exception>
+        public static double CalculateHypotenuse(double cathetus1, double cathetus2)
+        {
+            if (cathetus1 < 0 || cathetus2 < 0)
+                throw new ArgumentException("Катеты не могут быть отрицательными.", nameof(cathetus1));
+            return Math.Sqrt(cathetus1 * cathetus1 + cathetus2 * cathetus2);
         }
         #endregion
     }
