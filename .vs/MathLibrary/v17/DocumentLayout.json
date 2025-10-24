@@ -27,7 +27,11 @@
               "RelativeDocumentMoniker": "Class1.cs",
               "ToolTip": "C:\\Users\\sofia\\source\\repos\\MathLibrary\\Class1.cs",
               "RelativeToolTip": "Class1.cs",
+<<<<<<< HEAD
               "ViewState": "AQIAAFsAAAAAAAAAAAAQwGQAAAA1AAAA",
+=======
+              "ViewState": "AQIAAOIAAAAAAAAAAAAgwP8AAAABAAAA",
+>>>>>>> feature/extended-math
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-18T04:21:35.872Z",
               "EditorCaption": ""

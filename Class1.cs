@@ -2,6 +2,7 @@
 using Microsoft.Analytics.Interfaces.Streaming;
 using Microsoft.Analytics.Types.Sql;
 using System;
+using System.Linq;
 
 namespace MathLibrary
 {
@@ -71,12 +72,10 @@ namespace MathLibrary
         /// <returns>True, если число простое, иначе False</returns>
         public static bool IsPrime(int number)
         {
-            // Быстрая проверка на отрицательные и малые числа
             if (number <= 1) return false;
             if (number <= 3) return true;
             if (number % 2 == 0 || number % 3 == 0) return false;
 
-            // Оптимизация: проверка только чисел вида 6k ± 1 до sqrt(number)
             int sqrt = (int)Math.Sqrt(number);
             for (int i = 5; i <= sqrt; i += 6)
             {
@@ -106,8 +105,12 @@ namespace MathLibrary
 
         /// <summary>
         /// Вычисляет факториал числа.
+<<<<<<< HEAD
         /// Оптимизировано: использование рекурсии с мемоизацией не требуется для малых n.
         /// надеюсь последнее изменение
+=======
+        /// Оптимизировано: использование итерации вместо рекурсии.
+>>>>>>> feature/extended-math
         /// </summary>
         /// <param name="n">Неотрицательное целое число</param>
         /// <returns>Факториал числа</returns>
@@ -174,6 +177,84 @@ namespace MathLibrary
             x1 = (-b - sqrtDiscriminant) / (2 * a);
             x2 = (-b + sqrtDiscriminant) / (2 * a);
             return true;
+        }
+        #endregion
+
+        #region Новые математические функции
+        /// <summary>
+        /// Вычисляет площадь круга по радиусу.
+        /// Использует формулу: π * r².
+        /// </summary>
+        /// <param name="radius">Радиус круга</param>
+        /// <returns>Площадь круга</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при отрицательном радиусе</exception>
+        public static double CircleArea(double radius)
+        {
+            if (radius < 0)
+                throw new ArgumentException("Радиус не может быть отрицательным.", nameof(radius));
+            return Math.PI * radius * radius;
+        }
+
+        /// <summary>
+        /// Конвертирует температуру из одной шкалы в другую.
+        /// Поддерживает: Celsius (C), Fahrenheit (F), Kelvin (K).
+        /// </summary>
+        /// <param name="temperature">Значение температуры</param>
+        /// <param name="fromUnit">Исходная единица (C, F, K)</param>
+        /// <param name="toUnit">Целевая единица (C, F, K)</param>
+        /// <returns>Конвертированное значение температуры</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при неверных единицах или некорректных значениях</exception>
+        public static double ConvertTemperature(double temperature, string fromUnit, string toUnit)
+        {
+            if (string.IsNullOrEmpty(fromUnit) || string.IsNullOrEmpty(toUnit))
+                throw new ArgumentException("Указание единиц температуры обязательно.", nameof(fromUnit));
+            if (!new[] { "C", "F", "K" }.Contains(fromUnit.ToUpper()) || !new[] { "C", "F", "K" }.Contains(toUnit.ToUpper()))
+                throw new ArgumentException("Поддерживаются только C, F, K.", nameof(fromUnit));
+
+            double celsius;
+            // Преобразование в Цельсий
+            switch (fromUnit.ToUpper())
+            {
+                case "C":
+                    celsius = temperature;
+                    break;
+                case "F":
+                    celsius = (temperature - 32) * 5 / 9;
+                    break;
+                case "K":
+                    celsius = temperature - 273.15;
+                    break;
+                default:
+                    throw new ArgumentException("Неверная исходная единица.", nameof(fromUnit));
+            }
+
+            // Преобразование из Цельсия
+            switch (toUnit.ToUpper())
+            {
+                case "C":
+                    return celsius;
+                case "F":
+                    return celsius * 9 / 5 + 32;
+                case "K":
+                    return celsius + 273.15;
+                default:
+                    throw new ArgumentException("Неверная целевая единица.", nameof(toUnit));
+            }
+        }
+
+        /// <summary>
+        /// Вычисляет длину гипотенузы прямоугольного треугольника по катетам.
+        /// Использует теорему Пифагора: c = √(a² + b²).
+        /// </summary>
+        /// <param name="cathetus1">Первый катет</param>
+        /// <param name="cathetus2">Второй катет</param>
+        /// <returns>Длина гипотенузы</returns>
+        /// <exception cref="ArgumentException">Выбрасывается при отрицательных катетах</exception>
+        public static double CalculateHypotenuse(double cathetus1, double cathetus2)
+        {
+            if (cathetus1 < 0 || cathetus2 < 0)
+                throw new ArgumentException("Катеты не могут быть отрицательными.", nameof(cathetus1));
+            return Math.Sqrt(cathetus1 * cathetus1 + cathetus2 * cathetus2);
         }
         #endregion
     }
