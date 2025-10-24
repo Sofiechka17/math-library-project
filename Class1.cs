@@ -98,7 +98,7 @@ namespace MathLibrary
         public static double Power(double number, double power)
         {
             if (power == 0) return 1;
-            if (number == 0 && power > 0) return 0;
+            if (number == 0 && power > 0) return 0;//
             if (number == 0 && power < 0)
                 throw new ArgumentException("Невозможно возвести 0 в отрицательную степень.", nameof(power));
             return Math.Pow(number, power);
@@ -107,6 +107,7 @@ namespace MathLibrary
         /// <summary>
         /// Вычисляет факториал числа.
         /// Оптимизировано: использование рекурсии с мемоизацией не требуется для малых n.
+        /// надеюсь последнее изменение
         /// </summary>
         /// <param name="n">Неотрицательное целое число</param>
         /// <returns>Факториал числа</returns>
